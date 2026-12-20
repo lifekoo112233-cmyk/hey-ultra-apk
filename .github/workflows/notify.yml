@@ -1,0 +1,12 @@
+name: notify-ultra
+on:
+  push:
+    branches: [main]
+    paths: [version.txt]
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send update signal to Hey Ultra
+        run: curl -s -d "$(cat version.txt | tr -d '[:space:]')" https://ntfy.sh/heyultra-bd5d1a8d69b9d809853a6ca9
